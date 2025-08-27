@@ -8,10 +8,47 @@
  * 
  */
 
-Console.WriteLine("");
+//Console.WriteLine("");
 //Console.ReadLine();
 
-Random rand = new Random();
-int nombre = rand.Next(1, 5);
-int entier = int.Parse("9");
-Console.WriteLine(entier);
+//Random rand = new Random();
+//jint nombre = rand.Next(1, 5);
+//int entier = int.Parse("9");
+//Console.WriteLine(entier);
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("J'ai un numéro");
+        Random rand = new Random();
+        int nombre = rand.Next(0, 100);
+        for (int i = 0; i < 10; i++)
+        {
+            try
+            {
+                int guess = int.Parse(Console.ReadLine());
+                if (guess == nombre)
+                {
+                    Console.WriteLine("Woah!");
+                    break;
+                }
+                else if (guess > nombre)
+                {
+                    Console.WriteLine("Mon nombre est plus petit");
+                }
+                else if (guess < nombre)
+                {
+                    Console.WriteLine("Mon nombre est plus grand");
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("Cooked");
+                i--;
+            }
+        }
+
+        Console.WriteLine("Mon nombre était " + nombre);
+    }
+}
